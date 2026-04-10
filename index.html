@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arena Breakout Infinite — Гайд по фарму коинов</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5c842;
+    --gold2: #e0a800;
+    --orange: #ff6d00;
+    --dark: #090a07;
+    --card: #10120d;
+    --card2: #161910;
+    --border: #252a18;
+    --text: #e8e6d8;
+    --muted: #7a8060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% -5%, rgba(245,200,66,0.1) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 30% at 85% 70%, rgba(255,109,0,0.07) 0%, transparent 55%);
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 54px 20px 38px;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold2), var(--orange));
+    color: #000;
+    font-family: 'Russo One', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Russo One', sans-serif;
+    font-size: clamp(2rem, 5.5vw, 3.8rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    color: #fff;
+  }
+  .hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 14px;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.65;
+  }
+  .hero-coins {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .coin-stat {
+    text-align: center;
+  }
+  .coin-stat .num {
+    font-family: 'Russo One', sans-serif;
+    font-size: 2rem;
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .coin-stat .lbl {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .coin-sep { width: 1px; background: var(--border); align-self: stretch; }
+
+  /* CONTAINER */
+  .container { max-width: 920px; margin: 0 auto; padding: 0 20px 70px; }
+
+  /* SECTION HEADER */
+  .sh { display: flex; align-items: center; gap: 12px; margin: 50px 0 18px; }
+  .sh-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold2), var(--orange));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  .sh h2 {
+    font-family: 'Russo One', sans-serif;
+    font-size: 1.22rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+  .sh-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* МЕТОД 1 и 2 — большие блоки */
+  .method-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .method-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .method-num {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Russo One', sans-serif;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .m1 .method-num { background: linear-gradient(135deg, var(--gold2), #ffaa00); color: #000; }
+  .m2 .method-num { background: linear-gradient(135deg, var(--orange), #ff3d00); color: #fff; }
+  .method-title { font-family: 'Russo One', sans-serif; font-size: 1.15rem; color: #fff; }
+  .method-subtitle { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .method-earn {
+    margin-left: auto;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .method-earn .big {
+    font-family: 'Russo One', sans-serif;
+    font-size: 1.3rem;
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .method-earn .small { font-size: 0.72rem; color: var(--muted); }
+  .method-body { padding: 18px 22px; }
+  .method-steps { display: flex; flex-direction: column; gap: 10px; }
+  .mstep {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .mstep-dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: rgba(245,200,66,0.15);
+    border: 1px solid rgba(245,200,66,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .mstep strong { display: block; font-size: 0.88rem; font-weight: 800; color: #fff; margin-bottom: 2px; }
+  .mstep p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+  .mstep code {
+    font-family: monospace;
+    background: rgba(245,200,66,0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    color: var(--gold);
+    border: 1px solid rgba(245,200,66,0.2);
+  }
+  .method-tip {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: rgba(245,200,66,0.06);
+    border-left: 3px solid var(--gold);
+    font-size: 0.8rem;
+    color: #ffe082;
+    line-height: 1.6;
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* КАРТЫ — таблица */
+  .maps-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+  .maps-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-family: 'Russo One', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .maps-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(37,42,24,0.8);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .maps-table tr:last-child td { border-bottom: none; }
+  .maps-table tr:hover td { background: rgba(245,200,66,0.03); }
+  .map-name { font-weight: 800; color: #fff; font-size: 0.9rem; }
+  .map-lvl {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .lvl-easy { background: rgba(100,200,100,0.15); color: #88ee88; border: 1px solid rgba(100,200,100,0.25); }
+  .lvl-mid { background: rgba(245,200,66,0.15); color: var(--gold); border: 1px solid rgba(245,200,66,0.25); }
+  .lvl-hard { background: rgba(255,109,0,0.15); color: var(--orange); border: 1px solid rgba(255,109,0,0.25); }
+  .map-earn { color: var(--gold); font-weight: 700; }
+  .map-desc { color: var(--muted); font-size: 0.79rem; }
+
+  /* СНАРЯЖЕНИЕ */
+  .kit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .kit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .kit-card:hover { border-color: var(--gold2); transform: translateY(-3px); }
+  .kit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .kit-budget::before { background: linear-gradient(90deg, #4caf50, #81c784); }
+  .kit-mid::before { background: linear-gradient(90deg, var(--gold2), #ffaa00); }
+  .kit-aggro::before { background: linear-gradient(90deg, var(--orange), #ff3d00); }
+  .kit-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .kit-budget .kit-label { color: #81c784; }
+  .kit-mid .kit-label { color: var(--gold); }
+  .kit-aggro .kit-label { color: var(--orange); }
+  .kit-name { font-family: 'Russo One', sans-serif; font-size: 1rem; color: #fff; margin-bottom: 12px; }
+  .kit-items { display: flex; flex-direction: column; gap: 5px; }
+  .kit-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.79rem;
+    color: var(--muted);
+  }
+  .kit-item .item-name { color: var(--text); }
+  .kit-item .item-price { color: var(--gold); font-weight: 700; }
+  .kit-total {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.83rem;
+    font-weight: 800;
+  }
+  .kit-total .total-label { color: var(--muted); }
+  .kit-total .total-price { color: var(--gold); }
+
+  /* ЛУТ — ценность по слотам */
+  .loot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .loot-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .loot-card:hover { border-color: var(--gold2); }
+  .loot-slots {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .loot-min {
+    font-family: 'Russo One', sans-serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .loot-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .loot-ex { font-size: 0.75rem; color: #aaa; margin-top: 6px; line-height: 1.5; }
+
+  /* СОВЕТЫ */
+  .tips-list { display: flex; flex-direction: column; gap: 10px; }
+  .tip-item {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    align-items: start;
+  }
+  .tip-icon {
+    font-size: 1.3rem;
+    margin-top: 1px;
+    text-align: center;
+  }
+  .tip-item strong { display: block; font-size: 0.9rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
+  .tip-item p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+  .tip-item code {
+    font-family: monospace;
+    background: rgba(245,200,66,0.1);
+    padding: 1px 6px; border-radius: 4px;
+    font-size: 0.78rem; color: var(--gold);
+    border: 1px solid rgba(245,200,66,0.2);
+  }
+
+  /* КРАСНУХА */
+  .reditem-block {
+    background: linear-gradient(135deg, rgba(180,30,30,0.15), rgba(255,60,0,0.08));
+    border: 1px solid rgba(200,50,50,0.35);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .reditem-title {
+    font-family: 'Russo One', sans-serif;
+    font-size: 1.1rem;
+    color: #ff7070;
+    margin-bottom: 10px;
+  }
+  .reditem-body { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+  .reditem-body strong { color: #ff8888; }
+
+  /* FOOTER */
+  .guide-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.9;
+  }
+  .guide-footer span { color: var(--gold); font-weight: 700; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .method-block, .kit-card, .loot-card, .tip-item { animation: fadeUp 0.35s ease both; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Playerok Guide Series · Arena Breakout Infinite</div>
+  <h1>
+    Гайд по фарму
+    <span>50кк+ коинов в день</span>
+  </h1>
+  <p class="hero-sub">Два реальных метода, снаряжение, маршруты, ценность лута по слотам и секреты краснухи. Всё что нужно чтобы стабильно выходить в жирный плюс каждый день.</p>
+  <div class="hero-coins">
+    <div class="coin-stat">
+      <div class="num">1.2–1.5кк</div>
+      <div class="lbl">с рейда метод 1</div>
+    </div>
+    <div class="coin-sep"></div>
+    <div class="coin-stat">
+      <div class="num">до 29кк</div>
+      <div class="lbl">с рейда метод 2</div>
+    </div>
+    <div class="coin-sep"></div>
+    <div class="coin-stat">
+      <div class="num">50кк+</div>
+      <div class="lbl">в день итого</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- МЕТОДЫ -->
+  <div class="sh"><div class="sh-icon">💰</div><h2>Два метода фарма</h2><div class="sh-line"></div></div>
+
+  <div class="method-block m1">
+    <div class="method-header">
+      <div class="method-num">1</div>
+      <div>
+        <div class="method-title">Безопасные операции — стабильный фарм</div>
+        <div class="method-subtitle">Минимальный риск · Без встреч с ЧВК · Стабильно каждый рейд</div>
+      </div>
+      <div class="method-earn">
+        <div class="big">1.2–1.5кк</div>
+        <div class="small">за рейд</div>
+      </div>
+    </div>
+    <div class="method-body">
+      <div class="method-steps">
+        <div class="mstep">
+          <div class="mstep-dot">1</div>
+          <div>
+            <strong>Выбираешь режим "Безопасные операции"</strong>
+            <p>В меню рейда есть отдельный режим Safe Ops. ЧВК-игроков нет — только боты. Вынесенный лут не получаешь в инвентарь, но получаешь <code>30–50% его стоимости коинами сразу</code>. Ничего продавать не надо.</p>
+          </div>
+        </div>
+        <div class="mstep">
+          <div class="mstep-dot">2</div>
+          <div>
+            <strong>Карты с максимальным количеством кейсов</strong>
+            <p>Телецентр (Телестанция) — компактная карта, два этажа, десятки кейсов. Арсенал — три этажа закрытых комнат которые в Safe Ops открываются универсальными ключами в 100% рейдов. Ферма — огромное количество сейфов по всей карте.</p>
+          </div>
+        </div>
+        <div class="mstep">
+          <div class="mstep-dot">3</div>
+          <div>
+            <strong>Маршрут: пылесось всё подряд</strong>
+            <p>В безопасках не надо думать о ЧВК — спокойно обходишь всю карту по маршруту. Начинай с закрытых комнат (там лучший лут), потом открытые сейфы, потом ящики и куртки. Каждый слот рюкзака = деньги.</p>
+          </div>
+        </div>
+        <div class="mstep">
+          <div class="mstep-dot">4</div>
+          <div>
+            <strong>Маленькие сейфы — не игнорируй</strong>
+            <p>В 3 сезоне добавили много маленьких сейфов. Из них есть шанс выпадения краснухи (предмет от 1.35кк+). Пока другие толпятся у больших сейфов — ты тихо обходишь маленькие по всей карте.</p>
+          </div>
+        </div>
+      </div>
+      <div class="method-tip">
+        💡 Фишка: в Safe Ops на карте Арсенал все закрытые комнаты открываются автоматически универсальными ключами. Это значит ты гарантированно лутаешь самые жирные точки без ключей из инвентаря.
+      </div>
+    </div>
+  </div>
+
+  <div class="method-block m2">
+    <div class="method-header">
+      <div class="method-num">2</div>
+      <div>
+        <div class="method-title">Скав-рейды + охота за краснухой</div>
+        <div class="method-subtitle">Нестабильно · Высокий потенциал · Нужна удача и знание карты</div>
+      </div>
+      <div class="method-earn">
+        <div class="big">до 29кк</div>
+        <div class="small">за рейд (рекорд)</div>
+      </div>
+    </div>
+    <div class="method-body">
+      <div class="method-steps">
+        <div class="mstep">
+          <div class="mstep-dot">1</div>
+          <div>
+            <strong>Идёшь за дикого (скав) — бесплатный вход</strong>
+            <p>Скав-рейд ничего не стоит. Потерять нечего. Цель — найти краснуху или жирный лут и эвакуироваться. Используй скав как разведку и бесплатный фарм одновременно.</p>
+          </div>
+        </div>
+        <div class="mstep">
+          <div class="mstep-dot">2</div>
+          <div>
+            <strong>Босс — главная цель на картах</strong>
+            <p>На белых картах (Ферма, Долина) иногда спавнится босс со свитой. Убивай стреляя только в голову — не повредишь дорогую броню. Профит огромный: <code>дорогие патроны + броня + значок босса</code>. Это легко 3–5кк с одного босса.</p>
+          </div>
+        </div>
+        <div class="mstep">
+          <div class="mstep-dot">3</div>
+          <div>
+            <strong>Маршрут на Ферме: конюшни → мотель → сейфы</strong>
+            <p>Конюшни — сейф на втором этаже амбара, одна из лучших точек. Мотель — электронные сейфы с редкими предметами. Оба места горячие, будь готов к ЧВК. Слушай шаги перед входом.</p>
+          </div>
+        </div>
+        <div class="mstep">
+          <div class="mstep-dot">4</div>
+          <div>
+            <strong>Холодильники и куртки — неочевидный лут</strong>
+            <p>Краснуха может спавниться в холодильниках. Куртки в домах — ищи дорогостоящие ключи от закрытых комнат (стоят от 500к до нескольких миллионов). Большинство игроков это игнорирует.</p>
+          </div>
+        </div>
+        <div class="mstep">
+          <div class="mstep-dot">5</div>
+          <div>
+            <strong>Выход через "Путь охотника" — без рюкзака</strong>
+            <p>Если набил карманы ценным компактным лутом — можно эвакуироваться через скрытые выходы без рюкзака. Быстрее и меньше шансов попасть на ЧВК у точки эвакуации.</p>
+          </div>
+        </div>
+      </div>
+      <div class="method-tip">
+        💡 Команда x2: катай в паре или тройке — один прикрывает, остальные лутают. Можно выносить всю карту за один рейд. Один игрок с 45кк на аккаунте — это результат именно командного фарма.
+      </div>
+    </div>
+  </div>
+
+  <!-- КРАСНУХА -->
+  <div class="sh"><div class="sh-icon">🔴</div><h2>Краснуха — джекпот в любом рейде</h2><div class="sh-line"></div></div>
+  <div class="reditem-block">
+    <div class="reditem-title">🔴 Что такое краснуха и где её искать</div>
+    <div class="reditem-body">
+      Краснуха — предметы красной редкости, стоят <strong>от 1 350 000 коинов минимум</strong>. Один такой предмет = жирный рейд. Где искать:<br><br>
+      <strong>Маленькие сейфы</strong> — добавлены в 3 сезоне, большинство игроков их пропускает. Шанс краснухи есть в каждом.<br>
+      <strong>Электронные и зашифрованные сейфы</strong> — Телестанция, Аэропорт, Арсенал. Больший шанс но и больше конкуренции.<br>
+      <strong>Холодильники</strong> — неочевидное место, мало кто проверяет.<br>
+      <strong>Зашифрованные сейфы на Аэропорту</strong> — в зоне блокады 7 электронных + 7 зашифрованных + 13 маленьких сейфов. Жирнейшая карта для хантинга краснухи.<br><br>
+      Интерактивная карта всех сейфов — <strong>Arena Breakout Infinite Wiki на Fandom</strong>. Открывай на телефоне во время рейда.
+    </div>
+  </div>
+
+  <!-- КАРТЫ -->
+  <div class="sh"><div class="sh-icon">🗺️</div><h2>Карты — где фармить и сколько</h2><div class="sh-line"></div></div>
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;">
+    <table class="maps-table">
+      <thead>
+        <tr>
+          <th>Карта</th>
+          <th>Сложность</th>
+          <th>Заработок</th>
+          <th>Что фармить</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="map-name">Ферма</span></td>
+          <td><span class="map-lvl lvl-easy">НИЗКАЯ</span></td>
+          <td class="map-earn">1–2кк / рейд</td>
+          <td class="map-desc">Конюшни (сейф 2 этаж), мотель (электр. сейфы), сейфы по всей карте, босс со свитой</td>
+        </tr>
+        <tr>
+          <td><span class="map-name">Телецентр</span></td>
+          <td><span class="map-lvl lvl-mid">СРЕДНЯЯ</span></td>
+          <td class="map-earn">1.5–3кк / рейд</td>
+          <td class="map-desc">Десятки кейсов на 2 этажах, маленькие сейфы с краснухой, медконтейнеры</td>
+        </tr>
+        <tr>
+          <td><span class="map-name">Арсенал</span></td>
+          <td><span class="map-lvl lvl-mid">СРЕДНЯЯ</span></td>
+          <td class="map-earn">2–4кк / рейд</td>
+          <td class="map-desc">3 этажа закрытых комнат (в Safe Ops все открыты!), десятки кейсов, замкнутое пространство</td>
+        </tr>
+        <tr>
+          <td><span class="map-name">Долина (Нортридж)</span></td>
+          <td><span class="map-lvl lvl-mid">СРЕДНЯЯ</span></td>
+          <td class="map-earn">1.5–3кк / рейд</td>
+          <td class="map-desc">Двор Ноан — стоянка автодомов + закрытая комната с сейфом, много ящиков</td>
+        </tr>
+        <tr>
+          <td><span class="map-name">Аэропорт</span></td>
+          <td><span class="map-lvl lvl-hard">ВЫСОКАЯ</span></td>
+          <td class="map-earn">5–29кк / рейд</td>
+          <td class="map-desc">Зона блокады: 7 электр. + 7 зашифр. + 13 мал. сейфов. Игровой автомат с гарант. золотым предметом</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- СНАРЯЖЕНИЕ -->
+  <div class="sh"><div class="sh-icon">🎒</div><h2>Снаряжение — три сета под разные задачи</h2><div class="sh-line"></div></div>
+  <div class="kit-grid">
+    <div class="kit-card kit-budget">
+      <div class="kit-label">Бюджетный · Ферма/Safe Ops</div>
+      <div class="kit-name">Нищебродский фарм</div>
+      <div class="kit-items">
+        <div class="kit-item"><span class="item-name">Пистолет-пулемёт (MP5)</span><span class="item-price">~30–50к</span></div>
+        <div class="kit-item"><span class="item-name">Патроны 3 lvl</span><span class="item-price">~10к</span></div>
+        <div class="kit-item"><span class="item-name">Броня 3 класс (дешёвая)</span><span class="item-price">~15к</span></div>
+        <div class="kit-item"><span class="item-name">Шлем SH12</span><span class="item-price">~8к</span></div>
+        <div class="kit-item"><span class="item-name">Разгрузка малая</span><span class="item-price">2.6к</span></div>
+        <div class="kit-item"><span class="item-name">Аптека + жидкий обезбол x4</span><span class="item-price">~5к</span></div>
+      </div>
+      <div class="kit-total">
+        <span class="total-label">Итого вход:</span>
+        <span class="total-price">~70–90к</span>
+      </div>
+    </div>
+    <div class="kit-card kit-mid">
+      <div class="kit-label">Мидл · Ферма/Телецентр</div>
+      <div class="kit-name">Рабочая лошадка</div>
+      <div class="kit-items">
+        <div class="kit-item"><span class="item-name">Штурмовая винтовка (сборка)</span><span class="item-price">~30к</span></div>
+        <div class="kit-item"><span class="item-name">Патроны 4 lvl</span><span class="item-price">~15к</span></div>
+        <div class="kit-item"><span class="item-name">Броня 4 класс</span><span class="item-price">~25к</span></div>
+        <div class="kit-item"><span class="item-name">Хороший шлем</span><span class="item-price">~15к</span></div>
+        <div class="kit-item"><span class="item-name">Разгрузка средняя</span><span class="item-price">~8к</span></div>
+        <div class="kit-item"><span class="item-name">Медикаменты полные</span><span class="item-price">~7к</span></div>
+      </div>
+      <div class="kit-total">
+        <span class="total-label">Итого вход:</span>
+        <span class="total-price">~100к</span>
+      </div>
+    </div>
+    <div class="kit-card kit-aggro">
+      <div class="kit-label">Агрессор · Аэропорт/Арсенал</div>
+      <div class="kit-name">Охота за жирным лутом</div>
+      <div class="kit-items">
+        <div class="kit-item"><span class="item-name">Винтовка топ-сборка</span><span class="item-price">~80–120к</span></div>
+        <div class="kit-item"><span class="item-name">Патроны 5–6 lvl</span><span class="item-price">~30к</span></div>
+        <div class="kit-item"><span class="item-name">Броня 5–6 класс</span><span class="item-price">~80к</span></div>
+        <div class="kit-item"><span class="item-name">Шлем топ</span><span class="item-price">~50к</span></div>
+        <div class="kit-item"><span class="item-name">Разгрузка большая</span><span class="item-price">~20к</span></div>
+        <div class="kit-item"><span class="item-name">Медикаменты полные</span><span class="item-price">~10к</span></div>
+      </div>
+      <div class="kit-total">
+        <span class="total-label">Итого вход:</span>
+        <span class="total-price">~300–400к</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЦЕННОСТЬ ЛУТА -->
+  <div class="sh"><div class="sh-icon">📦</div><h2>Ценность лута по слотам — что брать, что бросать</h2><div class="sh-line"></div></div>
+  <div class="loot-grid">
+    <div class="loot-card">
+      <div class="loot-slots">1 слот</div>
+      <div class="loot-min">3 000+</div>
+      <div class="loot-label">минимум коинов</div>
+      <div class="loot-ex">Ключи, документы, мелкие детали, украшения</div>
+    </div>
+    <div class="loot-card">
+      <div class="loot-slots">2 слота</div>
+      <div class="loot-min">6 000+</div>
+      <div class="loot-label">минимум коинов</div>
+      <div class="loot-ex">Медикаменты, мелкие компоненты</div>
+    </div>
+    <div class="loot-card">
+      <div class="loot-slots">4 слота</div>
+      <div class="loot-min">12 000+</div>
+      <div class="loot-label">минимум коинов</div>
+      <div class="loot-ex">Электроника, тактическое снаряжение</div>
+    </div>
+    <div class="loot-card">
+      <div class="loot-slots">Ключи закрытых комнат</div>
+      <div class="loot-min">500к–5кк</div>
+      <div class="loot-label">стоимость</div>
+      <div class="loot-ex">Всегда брать. Искать в куртках и офисных ящиках</div>
+    </div>
+    <div class="loot-card">
+      <div class="loot-slots">Краснуха (красный предмет)</div>
+      <div class="loot-min">1.35кк+</div>
+      <div class="loot-label">минимум</div>
+      <div class="loot-ex">Всегда брать. Бросай всё остальное если нужно место</div>
+    </div>
+    <div class="loot-card">
+      <div class="loot-slots">Хлам (ниже нормы)</div>
+      <div class="loot-min">Не брать</div>
+      <div class="loot-label">пустая трата слотов</div>
+      <div class="loot-ex">Еда, обычные медикаменты без ценности — в мусор</div>
+    </div>
+  </div>
+
+  <!-- PRO TIPS -->
+  <div class="sh"><div class="sh-icon">🔥</div><h2>Секреты и фишки профи</h2><div class="sh-line"></div></div>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-icon">🗺️</div>
+      <div>
+        <strong>Интерактивная карта — обязательный инструмент</strong>
+        <p>Открой <code>Arena Breakout Infinite Wiki на Fandom</code> на телефоне или втором мониторе. Там все сейфы, закрытые комнаты, точки выхода, спавны боссов с фильтрами. Планируй маршрут до рейда — экономит 20–30% времени внутри.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">👔</div>
+      <div>
+        <strong>Куртки — недооценённый источник ключей</strong>
+        <p>Каждая куртка в доме, офисе, мотеле — потенциальный ключ на миллион. Большинство игроков их пропускает спеша к сейфам. Ключ от закрытой комнаты стоит от 500к до 5кк. Одна куртка может перекрыть весь рейд.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🧊</div>
+      <div>
+        <strong>Холодильники — секретное место краснухи</strong>
+        <p>Мало кто знает что краснуха спавнится в холодильниках. Проверяй каждый холодильник на маршруте — это буквально 2 секунды, а потенциальный профит 1.35кк+.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🎯</div>
+      <div>
+        <strong>Босс — только в голову</strong>
+        <p>Всегда стреляй боссу исключительно в голову. Броня с тела босса стоит огромных денег — если пробьёшь пулями по телу, потеряешь половину профита. Голова → быстро и без потерь снаряжения.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">📊</div>
+      <div>
+        <strong>ПКМ на предмет → "О предмете" — быстрая оценка</strong>
+        <p>Не знаешь сколько стоит предмет? Правая кнопка → "О предмете". Правило: <code>1 слот = минимум 3к, 2 слота = 6к, 4 слота = 12к</code>. Если меньше — оставляй, не засоряй рюкзак.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">⏰</div>
+      <div>
+        <strong>Спеши к сейфам — содержимое разграбят</strong>
+        <p>Сейфы в популярных точках (конюшни, мотель) разбирают в первые минуты рейда. Знай свой спавн и строй маршрут так чтобы добегать до ключевых точек раньше других. Интерактивная карта поможет найти ближайший спавн к нужной точке.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🎰</div>
+      <div>
+        <strong>Аэропорт — игровой автомат с гарантией</strong>
+        <p>На карте Аэропорт в зоне блокады есть игровой автомат — активируется сбором моделей самолётов. Выдаёт <code>гарантированный золотой предмет</code>. Это фиксированный джекпот если дойдёшь до него живым.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-footer">
+    <p><span>Arena Breakout Infinite — Гайд по фарму 50кк+ коинов в день</span></p>
+    <p>Актуально для Сезона 4 · 2026 · Playerok Guide Series</p>
+  </div>
+
+</div>
+</body>
+</html>
